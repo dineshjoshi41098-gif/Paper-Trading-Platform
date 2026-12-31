@@ -1,0 +1,92 @@
+openapi: 3.0.3
+info:
+  title: TradeDesk Paper Trading API
+  version: 2.0.0
+paths:
+  /api/strategies:
+    get:
+      summary: List trader strategy books with live MTM & margin
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Strategies list }
+        "401": { description: Unauthorized }
+        "500": { description: Internal server error }
+    post:
+      summary: Create a new ₹10,00,000 strategy book
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Created strategy summary }
+        "401": { description: Unauthorized }
+        "422": { description: Validation error }
+        "500": { description: Internal server error }
+  /api/strategies/{strategyId}/orders:
+    post:
+      summary: Place a single order or multi-leg basket
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Executed or resting orders and updated strategy }
+        "401": { description: Unauthorized }
+        "404": { description: Strategy not found }
+        "422": { description: Order rejected (margin, market hours, staleness, validation) }
+        "500": { description: Internal server error }
+  /api/orders/{orderId}:
+    delete:
+      summary: Cancel a WORKING order
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Cancelled }
+        "401": { description: Unauthorized }
+        "404": { description: Order not found }
+        "409": { description: Order is not in WORKING state }
+        "500": { description: Internal server error }
+  /api/positions:
+    get:
+      summary: List open positions, pending working orders, and recent orders
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Positions summary }
+        "401": { description: Unauthorized }
+        "404": { description: Strategy not found }
+        "500": { description: Internal server error }
+  /api/positions/square-off:
+    post:
+      summary: Square off one symbol or an entire strategy book
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Updated strategy summary }
+        "401": { description: Unauthorized }
+        "404": { description: Strategy or position not found }
+        "500": { description: Internal server error }
+  /api/trade-log:
+    get:
+      summary: Fetch trade log KPIs, daily P&L, cumulative curve, and F&O charges stack
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Trade log payload }
+        "401": { description: Unauthorized }
+        "500": { description: Internal server error }
+  /api/trade-log/csv:
+    get:
+      summary: Export orders ledger as CSV
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: CSV attachment }
+        "401": { description: Unauthorized }
+        "500": { description: Internal server error }
+  /api/messages:
+    get:
+      summary: Fetch Desk Inbox messages and mark them read
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Messages list }
+        "401": { description: Unauthorized }
+        "500": { description: Internal server error }
+    post:
+      summary: Post a message to the TradeDesk team
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Message recorded }
+        "401": { description: Unauthorized }
+        "422": { description: Validation error }
+        "500": { description: Internal server error }
+

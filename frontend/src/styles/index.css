@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+  }
+}
+
+.num-mono {
+  font-family: theme("fontFamily.mono");
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+

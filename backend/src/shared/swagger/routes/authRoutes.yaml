@@ -1,0 +1,73 @@
+openapi: 3.0.3
+info:
+  title: TradeDesk Paper Auth API
+  version: 2.0.0
+paths:
+  /api/auth/signup:
+    post:
+      summary: Register a new trader account with a ₹10,00,000 practice book
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name: { type: string, minLength: 2, maxLength: 60 }
+                email: { type: string, format: email }
+                password: { type: string, minLength: 6, maxLength: 128 }
+                visitor_id: { type: string, nullable: true }
+      responses:
+        "200": { description: Session token and user profile }
+        "409": { description: Email already exists }
+        "422": { description: Validation error }
+        "500": { description: Internal server error }
+  /api/auth/login:
+    post:
+      summary: Authenticate with email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string }
+                password: { type: string }
+                visitor_id: { type: string, nullable: true }
+      responses:
+        "200": { description: Session token and user profile }
+        "401": { description: Invalid credentials }
+        "422": { description: Validation error }
+        "500": { description: Internal server error }
+  /api/auth/demo:
+    post:
+      summary: Sign in as the pre-seeded Demo Trader account
+      responses:
+        "200": { description: Session token and demo user }
+        "404": { description: Demo account unavailable }
+        "500": { description: Internal server error }
+  /api/auth/logout:
+    post:
+      summary: Invalidate current session token and clear cookie
+      responses:
+        "200": { description: Logged out }
+        "500": { description: Internal server error }
+  /api/auth/change-password:
+    post:
+      summary: Update password for authenticated user
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Password changed }
+        "401": { description: Unauthorized }
+        "422": { description: Incorrect current password or validation failure }
+        "500": { description: Internal server error }
+  /api/auth/me:
+    get:
+      summary: Return current user session and platform flags
+      responses:
+        "200": { description: User session state }
+        "500": { description: Internal server error }
+

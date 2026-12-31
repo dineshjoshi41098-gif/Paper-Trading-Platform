@@ -1,0 +1,51 @@
+openapi: 3.0.3
+info:
+  title: TradeDesk Paper Market API
+  version: 2.0.0
+paths:
+  /api/market/tickers:
+    get:
+      summary: Get index spot tickers, lot sizes, and market status
+      responses:
+        "200": { description: Tickers list and feed status }
+        "500": { description: Internal server error }
+  /api/market/chain:
+    get:
+      summary: Get ATM +/- 20 option chain with IV, OI, Greeks, PCR, and Max Pain
+      parameters:
+        - in: query
+          name: underlying
+          schema: { type: string, enum: [NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY] }
+        - in: query
+          name: expiry
+          schema: { type: string }
+      responses:
+        "200": { description: Option chain snapshot }
+        "422": { description: Unsupported underlying }
+        "500": { description: Internal server error }
+  /api/market/payoff:
+    post:
+      summary: Compute Black-Scholes Expiry, T+0, and T+N payoff curves, PoP%, and margin
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Payoff analysis and margin summary }
+        "401": { description: Unauthorized }
+        "422": { description: Validation error }
+        "500": { description: Internal server error }
+  /api/market/practice-mode:
+    post:
+      summary: Toggle 24/7 Practice Mode
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Updated practice mode flag }
+        "401": { description: Unauthorized }
+        "500": { description: Internal server error }
+  /api/market/poll-now:
+    post:
+      summary: Trigger an immediate NSE live option chain poll
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Poll result and feed status }
+        "401": { description: Unauthorized }
+        "500": { description: Internal server error }
+

@@ -1,0 +1,22 @@
+openapi: 3.0.3
+info:
+  title: TradeDesk Paper Admin & Analytics API
+  version: 2.0.0
+paths:
+  /api/track:
+    post:
+      summary: Record visitor or trader analytics event
+      responses:
+        "200": { description: Event recorded }
+        "422": { description: Validation error }
+        "500": { description: Internal server error }
+  /api/admin/analytics:
+    get:
+      summary: Retrieve tester funnel, top events, registered traders, and click stream
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Admin analytics dashboard data }
+        "401": { description: Unauthorized }
+        "403": { description: Admin access required }
+        "500": { description: Internal server error }
+

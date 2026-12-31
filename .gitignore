@@ -1,3 +1,17 @@
+# Node.js / TypeScript / Vite / Jest
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
 # Python virtual environment & caches
 .venv/
 __pycache__/
@@ -17,6 +31,13 @@ cloudflared.exe
 
 # Environment secrets
 .env
+.env.local
+.env.*.local
+!.env.example
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
 
 # Nested clone folder
 Paper Trading Platform/

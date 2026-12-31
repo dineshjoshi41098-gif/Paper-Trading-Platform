@@ -1,31 +1,55 @@
 # TradeDesk Paper
 
-Free Indian F&O Paper Trading Terminal powered by FastAPI, SQLite, and a 30-second NSE Option Chain + Greeks feed.
+Free Indian F&O Paper Trading Terminal, restructured into Clean Architecture:
 
-## Quick Start (Windows)
+- **`backend/`**: TypeScript + Node.js + Express + PostgreSQL (`domain → application → infrastructure → presentation`)
+- **`frontend/`**: React Web (Vite) + TypeScript + Tailwind CSS + TanStack Query + React Router (`src/app/` thin routes + `src/features/<FeatureName>/` Clean Architecture slices)
+- **`legacy/`**: Original Python/FastAPI/SQLite + Vanilla JS implementation archived for reference.
 
-```powershell
-# Double-click start_local.bat OR run:
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+## Quick Start
+
+### One-Command Start (Recommended)
+```bash
+./start.sh
+```
+This starts PostgreSQL (`docker compose up -d`), creates `backend/.env` if missing, installs any missing `node_modules`, runs database migrations, and launches both the backend (`http://localhost:8000`) and frontend (`http://localhost:5173`). Press `Ctrl+C` to stop both servers.
+
+### Manual Start
+
+#### 1. Start PostgreSQL
+```bash
+docker compose up -d
 ```
 
-Open **http://127.0.0.1:8000** in your browser.
+### 2. Backend (`http://localhost:8000`)
+```bash
+cd backend
+cp .env.example .env
+npm install
+npm run migrate
+npm run dev
+```
 
-## Share a Public Link on WhatsApp (from your PC)
+Run backend checks & tests:
+```bash
+cd backend
+npm run typecheck
+npm run build
+npm run lint
+npm test
+```
 
-1. Install Cloudflare Tunnel once: `winget install --id Cloudflare.cloudflared`
-2. Run `.\start_tunnel.ps1`
-3. Copy the `https://....trycloudflare.com` URL and share it on WhatsApp!
+### 3. Frontend (`http://localhost:5173`)
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-## Cloud Deployment (Render / Railway / VPS)
-
-- Uses the included `Dockerfile` or `Procfile`.
-- Set environment variables:
-  - `ADMIN_EMAIL` (default: `admin@tradedesk.local`)
-  - `ADMIN_PASSWORD` (default: `Admin@12345` — **change before sharing publicly!**)
-  - `GA4_MEASUREMENT_ID` (optional, e.g. `G-XXXXXXXXXX`)
-  - `DB_PATH` (default: `./tradedesk.db`, mount a persistent volume in production)
-
-## Tester Analytics
-
-Log in with the **Admin** account and click the **Admin Analytics** tab (`/admin`) to view visitor counts, signups, feature click counts, and recent user events.
+Run frontend checks & production build:
+```bash
+cd frontend
+npm run typecheck
+npm run lint
+npm run build
+```

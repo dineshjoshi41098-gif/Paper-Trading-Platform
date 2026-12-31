@@ -1,0 +1,44 @@
+{
+  "name": "tradedesk-paper-backend",
+  "version": "2.0.0",
+  "description": "TradeDesk Paper backend (TypeScript + Express + PostgreSQL Clean Architecture)",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src __tests__",
+    "migrate": "tsx src/infrastructure/database/migrate.ts up",
+    "migrate:file": "tsx src/infrastructure/database/migrate.ts file",
+    "migrate:baseline": "tsx src/infrastructure/database/migrate.ts baseline",
+    "test": "jest --runInBand",
+    "test:unit": "jest __tests__/unit",
+    "test:e2e": "jest __tests__/e2e --runInBand"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "joi": "^17.13.3",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.8",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.5",
+    "@types/pg": "^8.11.10",
+    "@types/supertest": "^6.0.2",
+    "@typescript-eslint/eslint-plugin": "^8.20.0",
+    "@typescript-eslint/parser": "^8.20.0",
+    "eslint": "^9.18.0",
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0",
+    "ts-jest": "^29.2.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,21 @@
+export const PLATFORM_RATES = {
+  defaultCapital: 1_000_000,
+  minOrderLots: 1,
+  maxOrderLots: 500,
+  maxBasketLegs: 20,
+  minPasswordLength: 6,
+  minStrategyNameLength: 2,
+  maxStrategyNameLength: 60,
+  minNameLength: 2,
+  maxNameLength: 60,
+  maxMessageLength: 1000,
+  defaultDaysForward: 1,
+  minIvShift: -10,
+  maxIvShift: 20,
+  payoffChartSteps: 80,
+  oiLakhsDivisor: 100_000,
+  istTimeZone: "Asia/Kolkata",
+  marginWarningPct: 60,
+  marginDangerPct: 85,
+} as const;
+
